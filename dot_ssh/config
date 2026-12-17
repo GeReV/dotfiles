@@ -1,14 +1,16 @@
-Host *
-
-# Forward ssh agent to the remote machine.
-ForwardAgent yes
-
-# Automatically add all common hosts to the host file as they are connected to.
-StrictHostKeyChecking no
-
-# Allow MacOS to use the keychain for SSH key passphrases
-IgnoreUnknown UseKeychain
-Host *
-  UseKeychain yes
+Host raspberrypi raspberrypi.local
+  Hostname raspberrypi.local
   AddKeysToAgent yes
+  ForwardAgent yes
   IdentityFile ~/.ssh/id_ed25519
+Host *
+  ForwardAgent no
+  AddKeysToAgent no
+
+  # Automatically add all common hosts to the host file as they are connected to.
+  StrictHostKeyChecking no
+
+  # Allow MacOS to use the keychain for SSH key passphrases
+  IgnoreUnknown UseKeychain
+  UseKeychain yes
+

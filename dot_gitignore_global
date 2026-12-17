@@ -73,3 +73,7 @@ venv/
 
 # Jetbrains IDEs
 .idea/
+
+**/.claude/settings.local.json
+
+**/.claude/.cc-writes/

@@ -1,0 +1,46 @@
+---
+# House checks for C. clang-tidy uses the nearest .clang-tidy above a source file, so this one in ~ is the default for
+# every project under it that has none of its own. A project's own file should be a full copy of this one with its
+# overrides marked, not InheritParentConfig: a clone without this home folder would silently lose these checks.
+# Needs clang-tidy 18 or later.
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  portability-*,
+  performance-*,
+  readability-*,
+  concurrency-mt-unsafe,
+  -bugprone-easily-swappable-parameters,
+  -cert-dcl37-c,
+  -cert-dcl51-cpp,
+  -clang-analyzer-optin.performance.Padding,
+  -readability-isolate-declaration,
+  -readability-suspicious-call-argument,
+  -readability-uppercase-literal-suffix
+# easily-swappable-parameters: (x, y) and (width, height) pairs are everywhere and are the clearest form.
+# cert-dcl37-c, cert-dcl51-cpp: copies of bugprone-reserved-identifier that ignore its AllowedIdentifiers.
+# optin.performance.Padding: grouping fields by meaning matters more than a few bytes of padding.
+# isolate-declaration: "int x, y;" reads fine.
+# suspicious-call-argument: it guesses from names, and guesses wrong on rename(new_path, old_path).
+# uppercase-literal-suffix: 10u and 10U are both fine.
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*'
+CheckOptions:
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.UnionCase: lower_case
+  readability-identifier-naming.EnumCase: lower_case
+  readability-identifier-naming.TypedefCase: lower_case
+  readability-identifier-naming.TypedefSuffix: _t
+  readability-identifier-naming.EnumConstantCase: UPPER_CASE
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  readability-identifier-naming.MacroDefinitionIgnoredRegexp: '^_POSIX_C_SOURCE$'
+  bugprone-reserved-identifier.AllowedIdentifiers: '_POSIX_C_SOURCE'
+  readability-function-cognitive-complexity.Threshold: 25
+...
