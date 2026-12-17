@@ -35,7 +35,9 @@ ReflowComments: false
 Cpp11BracedListStyle: true
 BinPackArguments: true
 BinPackParameters: false
+AllowAllParametersOfDeclarationOnNextLine: false
 SeparateDefinitionBlocks: Always
+ForEachMacros: [cJSON_ArrayForEach]
 InsertNewlineAtEOF: true
 KeepEmptyLinesAtEOF: false
 ...
