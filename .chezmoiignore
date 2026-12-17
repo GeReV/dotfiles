@@ -14,3 +14,7 @@ config/
 scripts/
 source/
 com.googlecode.iterm2.plist
+
+# Claude Code runs bash and would load this into every command it runs. The login
+# shell is zsh, so bash needs no config here. See ~/.claude/env.sh.
+.bashrc
